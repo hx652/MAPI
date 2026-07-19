@@ -1,0 +1,7 @@
+# `arm` is a single-arm template key.  Export replaces it with every generated
+# planning group, such as arm_0 and arm_1.
+arm:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.005
+  kinematics_solver_attempts: 3

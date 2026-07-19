@@ -1,0 +1,24 @@
+schema_version: "1.0"
+manufacturer: Universal Robots
+model: UR5
+variant: classic-cb3
+source:
+  project_root: /home/fainic/data/make_dataset
+  urdf: dataset_builder/assets/ur5/ur5_training.urdf
+  urdf_sha256: 7719d8319f0dc06923f7f74fd38de853fe29707b85d8232a82436e0a1888f902
+kinematic_chain:
+  base_link: base_link
+  tip_link: ee_link
+  joint_names:
+    - shoulder_pan_joint
+    - shoulder_lift_joint
+    - elbow_joint
+    - wrist_1_joint
+    - wrist_2_joint
+    - wrist_3_joint
+export:
+  world_frame: world
+  instance_prefix_template: "arm_{index}_"
+  group_name_template: "arm_{index}"
+  source_group: arm
+  all_arms_group: all_arms
