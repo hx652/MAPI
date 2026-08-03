@@ -1,4 +1,4 @@
-"""Domain-specific errors raised by MAPI's input layer."""
+"""Domain-specific errors raised by MAPI."""
 
 
 class MapiError(Exception):
@@ -19,3 +19,7 @@ class ProblemValidationError(MapiError):
 
 class ExportError(MapiError):
     """Raised when a backend-specific problem cannot be exported."""
+
+
+class RunnerError(MapiError):
+    """Raised when a planner process cannot be started or recorded."""

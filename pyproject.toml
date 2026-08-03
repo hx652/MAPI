@@ -11,6 +11,8 @@ dependencies = ["PyYAML>=5.4"]
 
 [project.scripts]
 mapi-select = "mapi.cli:main"
+mapi-run = "mapi.run_cli:main"
+mapi-run-stop-n-go = "mapi.runners.stop_n_go_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

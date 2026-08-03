@@ -89,8 +89,9 @@ def _parse_per_arm(value: str) -> dict[int, int]:
     return result
 
 
-def build_argument_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Select MAPI planning problems")
+def add_run_config_arguments(parser: argparse.ArgumentParser) -> None:
+    """Add the shared dataset and query arguments to a CLI parser."""
+
     parser.add_argument("--config", type=Path, help="YAML run configuration")
     parser.add_argument("--dataset-path", type=Path)
     parser.add_argument("--arm-counts", type=int, nargs="+")
@@ -99,12 +100,17 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--task-id", dest="task_ids", action="append")
     parser.add_argument("--shuffle", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--seed", type=int)
+
+
+def build_argument_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Select MAPI planning problems")
+    add_run_config_arguments(parser)
     return parser
 
 
-def parse_run_config(argv: Sequence[str] | None = None) -> RunConfig:
-    """Load YAML first, then apply only explicitly provided CLI values."""
-    args = build_argument_parser().parse_args(argv)
+def run_config_from_namespace(args: argparse.Namespace) -> RunConfig:
+    """Load YAML and apply shared dataset/query arguments from a namespace."""
+
     raw: dict[str, Any] = {}
     if args.config:
         with args.config.open("r", encoding="utf-8") as stream:
@@ -128,3 +134,9 @@ def parse_run_config(argv: Sequence[str] | None = None) -> RunConfig:
             query[key] = value
     raw["query"] = query
     return RunConfig.from_mapping(raw)
+
+
+def parse_run_config(argv: Sequence[str] | None = None) -> RunConfig:
+    """Load YAML first, then apply only explicitly provided CLI values."""
+    args = build_argument_parser().parse_args(argv)
+    return run_config_from_namespace(args)

@@ -13,8 +13,10 @@ MAPI 是面向多机械臂运动规划的基础设施，旨在打通算法方法
 - 将新格式或旧版并行数组格式转换为经过校验的 `MultiArmPlanningProblem`。
 - 按 `design_note/7.17.md` 生成完整的 planner workspace，包括名称隔离的
   多臂 URDF/SRDF、状态映射、planner 配置和 MoveIt 规划配置。
+- 支持通过单任务入口依次加载任务、导出 workspace、调用 Stop-N-Go，并完整
+  保存 planner 的原始 stdout、stderr 和进程记录。
 
-尚未实现规划器调用、轨迹验证、结果统计和实机部署。
+尚未实现批量实验编排、轨迹验证、结果统计和实机部署。
 
 ## 数据集约定
 
@@ -61,6 +63,28 @@ python3 -m pip install -e .
 mapi-select --dataset-path /path/to/dataset --arm-counts 2 3 \
   --samples-per-arm-count 2=100,3=50 --shuffle --seed 7
 ```
+
+运行一个任务：
+
+```bash
+mapi-run --dataset-path /path/to/dataset \
+  --task-id 000004 \
+  --workspace-root /path/to/workspaces \
+  --moveit-config-dir reference_configs/ur5
+```
+
+`mapi-run` 与 `mapi-select` 共用任务选择参数，也可以直接运行一组确定性选择的任务：
+
+```bash
+mapi-run --dataset-path /path/to/dataset \
+  --arm-counts 2 3 --samples-per-arm-count 2=10,3=10 \
+  --shuffle --seed 7 \
+  --workspace-root /path/to/workspaces \
+  --moveit-config-dir reference_configs/ur5
+```
+
+也可以通过 `--config` 读取 `dataset_path` 和 `query`，再由命令行覆盖具体选择项。
+每个任务的 workspace 和进程记录独立保存；所有任务都会依次运行。
 
 运行测试：
 
